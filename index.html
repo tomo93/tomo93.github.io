@@ -38,6 +38,23 @@
   ul.certs .issuer{color:var(--muted);font-size:.9rem}
   footer{padding:48px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center}
   footer a{color:var(--accent);text-decoration:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes floatGlow{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,24px)}}
+  header{position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(79,140,255,.35),transparent 65%);top:-220px;right:-120px;animation:floatGlow 9s ease-in-out infinite;pointer-events:none}
+  header .tag,header h1,header .role,header .cta{animation:fadeUp .9s ease both;position:relative}
+  header h1{animation-delay:.12s}header .role{animation-delay:.24s}header .cta{animation-delay:.36s}
+  h1 span{background-size:200% auto;animation:gradientMove 5s ease infinite}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .card,.skill,ul.certs li{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 14px 34px rgba(79,140,255,.22)}
+  .skill:hover{transform:translateY(-3px) scale(1.04);border-color:var(--accent2)}
+  ul.certs li:hover{transform:translateX(6px);border-color:var(--accent)}
+  .btn{transition:transform .3s ease,box-shadow .3s ease}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(34,195,170,.28)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -181,5 +198,19 @@
     <p><a href="https://www.linkedin.com/in/antonino-modica01">LinkedIn</a> · <a href="https://github.com/tomo93">GitHub</a></p>
   </div>
 </footer>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section .wrap > *, .card, .timeline > div, ul.certs li').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
 </body>
 </html>
